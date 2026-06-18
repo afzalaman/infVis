@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>InfoVis VU 2026 - Exercise 2</title>
+
+    <link rel="stylesheet" type="text/css" href="{{url_for('static',filename='styles/style.css')}}">
+
+    <script src="https://d3js.org/d3.v5.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.0/topojson.min.js"></script>
+    <script src="{{url_for('static',filename='js/coordination.js')}}"></script>
+    <script src="{{url_for('static',filename='js/map.js')}}"></script>
+    <script src="{{url_for('static',filename='js/scatterplot.js')}}"></script>
+    <script src="{{url_for('static',filename='js/linechart.js')}}"></script>
+
+</head>
+
+<body>
+
+    <h1>InfoVis VU 2026 - Exercise 2</h1>
+    <p>Sample Solution - AG</p>
+
+
+    <div id="main_container" class="main_container">
+        <div class="container_l">
+            <svg id="svg_map"></svg>
+        </div>
+        <div class="container_r">
+            <p></p>
+            <svg id="svg_plot"></svg>
+        </div>
+    </div>
+
+    <div id="dropdown_div" class="dd_container">
+        <label>Indicator:</label>
+        <select id="indicator_change" class="dropdown"></select>
+
+        <label style="margin-left: 20px;">Year:</label>
+        <span id="year_label" style="margin-left: 5px; font-weight: bold;">2020</span>
+        <input type="range" id="year_slider" min="1960" max="2020" value="2020" step="1"
+            style="margin-left: 10px; width: 300px;">
+    </div>
+    <div id="svg_line_plot" class="svg_line_plot">
+
+    </div>
+
+
+    <script>
+        // Parse data from Flask template
+        let data = {{ data | safe }};
+        let pcaData = {{ pca_data | safe }};
+        let indicators = {{ indicators | safe }};
+
+        // Initialize coordination system
+        initCoordination(data, pcaData, indicators);
+
+        // Initialize views
+        initMap();
+        initScatterplot(pcaData);
+        initLineChart();
+    </script>
+
+</body>
+
+</html>

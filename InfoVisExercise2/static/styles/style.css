@@ -1,0 +1,144 @@
+:root{
+    --division_width: 400px;
+}
+
+body {
+    padding-left: 3em;
+    font-family: Calibri, Arial, Helvetica, sans-serif;
+    color: #222222;
+    background-color: #fff;
+}
+
+
+
+.label{
+    font-size: small;
+}
+
+div.tooltip {
+    position: absolute;
+    text-align: left;
+    width: auto;
+    max-width: 450px;
+    height: auto;
+    padding: 10px;
+    font-size: 13px;
+    line-height: 1.5;
+    background: floralwhite;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    pointer-events: none;
+    z-index: 100;
+    box-shadow: 2px 2px 6px rgba(0,0,0,0.15);
+}
+
+
+.subtitle text {
+  font-size: 10px;
+  text-decoration: underline;
+  fill: gray;
+}
+
+path.line {
+  fill: none;
+  stroke: midnightblue;
+  stroke-width: 3px;
+}
+
+.axis path, .axis line {
+  fill: none;
+  stroke: #595065;
+  shape-rendering: geometricPrecision;
+}
+
+text.title {
+  font-size: 10px;
+  fill: Black;
+}
+
+.main_container {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    height: auto; width: auto;
+    margin-top:5px; margin-bottom: 10px; margin-left:5px; padding-top: 5px; padding-bottom: 10px; padding-left:5px;
+    box-shadow: rgba(0, 0, 0, 0.05) 0 0 0 1px, rgb(209, 213, 219) 0 0 0 1px inset;
+}
+
+.container_l {
+    flex-shrink: 0;
+    height: auto; padding: 10px; width: 800px;
+    border: 0 solid black;
+    font-size: large;
+}
+.container_r {
+    flex-shrink: 0;
+    height: auto; padding: 10px; width: 470px;
+    border: 0 solid black;
+    font-size: large;
+}
+
+.container_tool {
+    float: left; display: table-cell; vertical-align:top;
+    height: auto; padding: 10px; width: auto; margin-left: 0px; margin-top: -100px;
+    border: 0 solid black;
+    font-size: large;
+}
+
+.title_div {
+    margin-left:5px;
+}
+
+
+.dd_container {
+    float: left; align-content: center;
+    height: auto; width: auto;
+    margin-top:5px; margin-bottom: 10px; margin-left:5px; padding: 5px;
+    box-shadow: rgba(0, 0, 0, 0.05) 0 0 0 1px, rgb(209, 213, 219) 0 0 0 1px inset;
+    opacity: 100.0;
+}
+
+.svg_line_plot {
+    float:left; align-content: center;
+    height: 400px; width: 71.2%;
+    margin-top:0px; margin-bottom: 10px; margin-left:5px; padding-top: 0; padding-bottom: 0; padding-left:3%;
+    box-shadow: rgba(0, 0, 0, 0.05) 0 0 0 1px, rgb(209, 213, 219) 0 0 0 1px inset;
+    opacity: 0; font-size: large;
+    transition: opacity 0.3s ease;
+}
+
+/* Country path hover effect */
+.country {
+    transition: opacity 0.15s ease;
+    cursor: pointer;
+}
+
+/* Scatter dot styles */
+.scatter-dot {
+    transition: r 0.15s ease, opacity 0.15s ease;
+}
+
+/* Brush selection rectangle */
+.brush .selection {
+    fill: rgba(100, 100, 200, 0.2);
+    stroke: #6464c8;
+    stroke-width: 1;
+}
+
+/* Dropdown styling */
+.dropdown {
+    padding: 3px 8px;
+    font-size: 13px;
+    min-width: 300px;
+}
+
+/* Year slider */
+#year_slider {
+    vertical-align: middle;
+}
+
+/* Country line in line chart */
+.country-line {
+    fill: none;
+    stroke-width: 2.5px;
+}
